@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1424">
+  <title>Window Words</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <style>
+    #app { height: 100%; display: flex; flex-direction: column; }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 12px 12px 4px; flex: none; }
+    .ttl { flex: 1; font-weight: 800; font-size: 19px; min-width: 0; }
+    .ttl small { display: block; font-size: 12px; font-weight: 600; color: var(--dim); }
+    .score { text-align: right; font-weight: 800; font-size: 22px; color: var(--accent); }
+    .score small { display: block; font-size: 11px; color: var(--dim); font-weight: 700; letter-spacing: 0.5px; }
+    .timewrap { padding: 6px 14px 2px; flex: none; }
+    .timelbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); font-weight: 700; margin-bottom: 4px; }
+    .timelbl b { color: var(--text); }
+    .meter { height: 8px; border-radius: 4px; background: var(--panel); overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #7fd88a, #5cc0ff); transition: width 0.2s linear; }
+    .meter.low i { background: #ff6b6b; }
+    #word { flex: none; height: 46px; margin: 8px 14px 0; border-radius: 12px; background: var(--panel); display: flex; align-items: center;
+      justify-content: center; font-size: 24px; font-weight: 800; letter-spacing: 3px; color: var(--dim); transition: background 0.15s; }
+    #word.valid { background: #1f4a35; color: #b8f5c9; }
+    #word.used { background: #4a3a1f; color: #ffe3a3; }
+    #word.bad { animation: shake 0.3s; }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    canvas { flex: 1; width: 100%; min-height: 0; display: block; touch-action: none; }
+    #found { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 14px; min-height: 44px; max-height: 76px; overflow: hidden; align-content: flex-start; }
+    #found span { background: var(--panel); border-radius: 8px; padding: 5px 8px; font-size: 13px; font-weight: 700; }
+    #found span em { font-style: normal; color: var(--accent); margin-left: 5px; font-size: 12px; }
+    #found .hint { background: none; color: var(--dim); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="bar">
+      <button class="icon-btn" id="pauseBtn" aria-label="Pause"></button>
+      <div class="ttl">Window Words<small id="sub">Best 0</small></div>
+      <div class="score"><span id="score">0</span><small>POINTS</small></div>
+    </div>
+    <div class="timewrap">
+      <div class="timelbl"><span>Ride time left</span><b id="timeTxt">60s</b></div>
+      <div class="meter" id="meter"><i id="timeBar" style="width:100%"></i></div>
+    </div>
+    <div id="word">SWIPE LETTERS</div>
+    <canvas id="c"></canvas>
+    <div id="found"><span class="hint">Words you find show up here.</span></div>
+  </div>
+  <script src="../../shared/common.js"></script>
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

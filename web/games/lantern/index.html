@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1424">
+  <title>Lantern Depths</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <style>
+    #app { height: 100%; display: flex; flex-direction: column; }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 12px 12px 4px; flex: none; }
+    .ttl { flex: 1; font-weight: 800; font-size: 19px; min-width: 0; }
+    .ttl small { display: block; font-size: 12px; font-weight: 600; color: var(--dim); }
+    .statrow { display: flex; gap: 8px; padding: 6px 12px 0; flex: none; }
+    .pill { flex: 1; background: var(--panel); border-radius: 10px; padding: 6px 9px; font-size: 12px; font-weight: 700; min-width: 0; }
+    .pill .lbl { display: flex; justify-content: space-between; color: var(--dim); }
+    .pill .lbl b { color: var(--text); }
+    .meter { height: 6px; border-radius: 3px; background: #0b1020; margin-top: 4px; overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 3px; transition: width 0.15s; }
+    #msg { flex: none; padding: 8px 14px 2px; font-size: 13px; color: var(--dim); min-height: 25px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    canvas { flex: 1; width: 100%; min-height: 0; display: block; touch-action: none; }
+    .controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 16px 14px; }
+    .side { width: 84px; height: 56px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel);
+      font-weight: 700; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .side small { font-size: 11px; color: var(--dim); font-weight: 600; }
+    .side:active, .pad button:active { transform: scale(0.95); }
+    .side:disabled { opacity: 0.4; }
+    .pad { display: grid; grid-template-columns: 52px 52px 52px; grid-template-rows: 44px 44px; gap: 5px; }
+    .pad button { border: 0; border-radius: 12px; background: #1e2945; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pad button svg { width: 22px; height: 22px; }
+    .pad .up { grid-column: 2; grid-row: 1; }
+    .pad .left { grid-column: 1; grid-row: 2; }
+    .pad .down { grid-column: 2; grid-row: 2; }
+    .pad .right { grid-column: 3; grid-row: 2; }
+    .ups button { text-align: left; padding: 12px 14px; }
+    .ups button small { display: block; font-weight: 500; font-size: 13px; opacity: 0.8; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="bar">
+      <button class="icon-btn" id="pauseBtn" aria-label="Menu"></button>
+      <div class="ttl" id="title">Floor 1<small>Score 0</small></div>
+      <div class="pill" style="flex:none;min-width:74px;text-align:center" id="gold">0 gold</div>
+    </div>
+    <div class="statrow">
+      <div class="pill"><div class="lbl">Health <b id="hpTxt">10/10</b></div><div class="meter"><i id="hpBar" style="background:#ff6b6b"></i></div></div>
+      <div class="pill"><div class="lbl">Lantern <b id="oilTxt">100</b></div><div class="meter"><i id="oilBar" style="background:#ffb84d"></i></div></div>
+    </div>
+    <div id="msg"></div>
+    <canvas id="c"></canvas>
+    <div class="controls">
+      <button class="side" id="potionBtn">Potion<small id="potTxt">1/3</small></button>
+      <div class="pad">
+        <button class="up" data-d="0,-1" aria-label="Up"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eefc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
+        <button class="left" data-d="-1,0" aria-label="Left"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eefc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="down" data-d="0,1" aria-label="Down"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eefc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>
+        <button class="right" data-d="1,0" aria-label="Right"><svg viewBox="0 0 24 24" fill="none" stroke="#e9eefc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="side" id="waitBtn">Wait<small>1 turn</small></button>
+    </div>
+  </div>
+  <script src="../../shared/common.js"></script>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

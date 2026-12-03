@@ -1,0 +1,23 @@
+# Gradle and build output
+android/.gradle/
+android/build/
+android/app/build/
+dist/
+
+# Machine-specific SDK path
+android/local.properties
+
+# Signing secrets: back these up separately, never commit them
+android/keystore.properties
+android/keystore/
+*.jks
+*.keystore
+
+# Editor and OS clutter
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local Claude Code notes
+CLAUDE.md

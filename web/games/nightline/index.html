@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1424">
+  <title>Night Line</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <style>
+    #app { height: 100%; display: flex; flex-direction: column; }
+    .bar { display: flex; align-items: center; gap: 10px; padding: 12px 12px 2px; flex: none; }
+    .ttl { flex: 1; font-weight: 800; font-size: 19px; min-width: 0; }
+    .ttl small { display: block; font-size: 12px; font-weight: 600; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .money { text-align: right; }
+    .money b { display: block; font-size: 24px; color: var(--accent); font-weight: 900; }
+    .money small { font-size: 12px; color: var(--ok); font-weight: 700; }
+    #map { flex: none; width: calc(100% - 24px); margin: 6px 12px 0; height: 30vh; min-height: 170px; max-height: 300px; border-radius: 16px; display: block; touch-action: manipulation; }
+    .tools { display: flex; gap: 8px; padding: 8px 12px 4px; flex: none; }
+    .rush { flex: 1; min-height: 46px; border-radius: 12px; border: 0; background: var(--accent); color: #1a1405; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .rush.on { background: #ff8f5c; color: #1a0a05; }
+    .rush:disabled { background: var(--panel); color: var(--dim); }
+    .qty { display: flex; background: var(--panel); border-radius: 12px; padding: 3px; }
+    .qty button { border: 0; background: none; color: var(--dim); font-weight: 800; font-size: 13px; padding: 0 11px; border-radius: 9px; cursor: pointer; }
+    .qty button.on { background: #2a3658; color: var(--text); }
+    #list { flex: 1; overflow-y: auto; padding: 6px 12px 20px; }
+    #list::-webkit-scrollbar { display: none; }
+    .line { background: var(--panel); border-radius: 16px; padding: 12px; margin-bottom: 10px; border-left: 5px solid var(--c); }
+    .lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .lh strong { font-size: 16px; }
+    .lh span { font-size: 13px; color: var(--ok); font-weight: 800; white-space: nowrap; }
+    .up { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #222d4a; }
+    .up .lbl { flex: 1; font-size: 13.5px; min-width: 0; }
+    .up .lbl small { display: block; color: var(--dim); font-size: 11.5px; margin-top: 1px; }
+    .buy { min-width: 108px; min-height: 40px; border-radius: 10px; border: 0; background: #2f6fb3; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; padding: 0 8px; }
+    .buy:disabled { background: #222d4a; color: #5b6789; }
+    .buy:active { transform: scale(0.96); }
+    .locked { background: var(--panel2); border: 1px dashed #34426a; border-left: 5px solid var(--c); }
+    .locked p { margin: 0 0 8px; color: var(--dim); font-size: 13px; }
+    .locked .buy { width: 100%; }
+    .rebrand { background: linear-gradient(135deg, #2a1f45, #161f35); border-radius: 16px; padding: 14px; margin-top: 6px; }
+    .rebrand p { margin: 4px 0 10px; color: var(--dim); font-size: 13px; line-height: 1.45; }
+    .rebrand b { color: var(--violet); }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="bar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu"></button>
+      <div class="ttl">Night Line<small id="company">&nbsp;</small></div>
+      <div class="money"><b id="money">$0</b><small id="rate">+$0/s</small></div>
+    </div>
+    <canvas id="map"></canvas>
+    <div class="tools">
+      <button class="rush" id="rush">Rush hour: double income</button>
+      <div class="qty" id="qty"><button data-q="1" class="on">×1</button><button data-q="10">×10</button><button data-q="max">Max</button></div>
+    </div>
+    <div id="list"></div>
+  </div>
+  <script src="../../shared/common.js"></script>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
